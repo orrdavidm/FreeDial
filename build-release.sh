@@ -6,11 +6,12 @@
 set -eu
 here=${0:A:h}
 version=$(<"$here/VERSION")
-work=$here/build
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
 dist=$here/dist
 
-rm -rf "$work" "$dist"
-mkdir -p "$work" "$dist"
+rm -rf "$dist"
+mkdir -p "$dist"
 
 for arch in arm64 x86_64; do
   echo "Compiling $arch..."
