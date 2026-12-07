@@ -194,5 +194,11 @@ if !rdp.isRunning && rdp.terminationStatus != 0 {
         .split(separator: "\n").filter { $0.contains("ERROR") || $0.hasPrefix("No ") || $0.hasPrefix("sdl-") }
         .suffix(3).joined(separator: "\n")
     message("Couldn't connect to \(a)", tail.isEmpty ? "The connection ended right away. See \(logPath)." : tail)
+    exit(0)
 }
+
+// Stay alive (hidden from the Dock) until the client exits: if FreeDial quits while the client is
+// running, the client loses its connection about 6 seconds in with "Broken pipe" (0x0002000D).
+app.setActivationPolicy(.accessory)
+rdp.waitUntilExit()
 exit(0)
