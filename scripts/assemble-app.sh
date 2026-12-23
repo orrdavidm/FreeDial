@@ -12,6 +12,7 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$exe" "$app/Contents/MacOS/FreeDial"
 cp "$here/freedial-connect" "$app/Contents/Resources/freedial-connect"
+cp "$here/../config/sdl-freerdp.json" "$app/Contents/Resources/sdl-freerdp.json"
 cp "$here/../assets/AppIcon.icns" "$app/Contents/Resources/AppIcon.icns"
 chmod +x "$app/Contents/MacOS/FreeDial" "$app/Contents/Resources/freedial-connect"
 
