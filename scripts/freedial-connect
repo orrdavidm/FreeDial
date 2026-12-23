@@ -15,6 +15,14 @@ addr=${FREEDIAL_ADDRESS:-$machine.local}
 PATH=/opt/homebrew/bin:/usr/local/bin:$PATH
 client=$(command -v sdl-freerdp) || { echo "sdl-freerdp not found; install FreeRDP (brew install freerdp)" >&2; exit 127 }
 
+# FreeRDP undoes macOS natural scrolling unless its config says otherwise (needs FreeRDP 3.28 or later).
+# Install the bundled default only if there's no config yet, so existing settings are never touched.
+defaults=${0:A:h}/sdl-freerdp.json
+config=${XDG_CONFIG_HOME:-$HOME/.config}/freerdp/sdl-freerdp.json
+if [[ -f $defaults && ! -e $config && ! -L $config ]]; then
+  mkdir -p "${config%/*}" && cp "$defaults" "$config" || echo "Couldn't create $config; using FreeRDP's defaults" >&2
+fi
+
 pw=$(security find-generic-password -s "rdp-$machine" -a "$user" -w 2>/dev/null)
 [[ -n $pw ]] || { echo "No Keychain password saved for $machine (service rdp-$machine, account $user)" >&2; exit 2 }
 

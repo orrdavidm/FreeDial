@@ -57,6 +57,7 @@ within about six seconds you get an error dialog. Closing the RDP window afterwa
 |---|---|
 | `~/.config/freedial/hosts.tsv` | Saved entries, one `machine<TAB>address` per line, most recent first |
 | `~/.config/freedial/config` | Optional. `user=name` sets the RDP username (default: your macOS login name) |
+| `~/.config/freerdp/sdl-freerdp.json` | FreeRDP's own settings. FreeDial creates it if it doesn't exist and never changes an existing one |
 | `~/Library/Logs/freedial.log` | Output of the last connection |
 | Keychain item `rdp-<machine>` | The password, with your RDP username as the account |
 
@@ -65,6 +66,8 @@ within about six seconds you get an error dialog. Closing the RDP window afterwa
 - Passwords are saved by the app through the Keychain API and passed to FreeRDP on stdin, so they never
   appear in a process's arguments. macOS may ask once to let `security` read an item the app created.
 - FreeDial trusts a server's certificate the first time you connect to an address (`/cert:tofu`).
+- Scrolling follows your Mac's natural scrolling setting. This needs FreeRDP 3.28 or later. If you already
+  had a `~/.config/freerdp/sdl-freerdp.json`, add `"UseLocalMouseScrollDirection": true` to it yourself.
 - IPv6 literals need an explicit port, for example `[fd00::1]:3389`.
 - This uses FreeRDP's SDL client because it opens a native window without XQuartz.
 
